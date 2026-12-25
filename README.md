@@ -1,33 +1,39 @@
-# 云途表情工坊 · yt-emoji-maker
+# YT 微信表情工坊
 
-把人物、宠物或原创角色做成一套微信静态表情。Agent 看图、编动作、调用可用的生图工具。脚本在本地切图、加字、压缩和打包。
+![泡芙挥手 · 微信表情工坊](docs/images/cover.png)
 
-[下载 yt-emoji-maker.zip](https://github.com/yuntu2026/yt-emoji-maker/releases/latest/download/yt-emoji-maker.zip) · [版本记录和校验值](https://github.com/yuntu2026/yt-emoji-maker/releases/latest)
+给 Codex 一张人物、宠物或原创角色的照片，选一种画风，就能做出 **16 张微信静态表情，有字、无字各一套**。
 
-[MIT 协议](LICENSE.txt) · v2.3.0 · 约 18 MB · 含泡芙 24 种画风图卡与离线演示。建议使用支持看图和生图的 Codex。依赖 Python 3.10 以上、Pillow、NumPy 和本机中文字体。已在 Windows 上测试本地导出。包中不含模型、字体或 Python 环境。
+| 想做什么 | 从这里开始 |
+| --- | --- |
+| 用自己的照片做 | [下载 yt-emoji-maker.zip](https://github.com/yuntu2026/yt-emoji-maker/releases/latest/download/yt-emoji-maker.zip) · [安装和使用](#安装和使用) |
+| 看泡芙的 24 种画风 | [选画风](#第一次使用) · [离线演示](#离线演示) |
+| 准备发布 | [微信投稿和小红书套图](#画风与宣传) · [版本与校验值](https://github.com/yuntu2026/yt-emoji-maker/releases/latest) |
 
-![泡芙在呢 · 深浅底预览](examples/preview.png)
+![泡芙在呢 · 深浅底预览](docs/images/preview.png)
 
 ## 第一次使用
 
 上传照片，输入「做一套表情包」。助手会结合照片推荐一款画风。回复数字即可开始，回复「更多」看其他 18 种，回复「你挑」交给助手。默认 16 张日常反应，有字、无字各一份。想先确认形象可以说「3，先看一张」。已经指定画风会直接做。
 
-![六种常用画风对照，示例角色为泡芙](examples/styles.png)
+![六种常用画风对照，示例角色为泡芙](docs/images/styles.png)
 
 <details>
 <summary>更多画风 · 展开查看泡芙的另外 18 种画法</summary>
 
-![泡芙 7–12](examples/styles-07-12.png)
+![泡芙 7–12](docs/images/styles-07-12.png)
 
-![泡芙 13–18](examples/styles-13-18.png)
+![泡芙 13–18](docs/images/styles-13-18.png)
 
-![泡芙 19–24](examples/styles-19-24.png)
+![泡芙 19–24](docs/images/styles-19-24.png)
 
 </details>
 
 聊天包完成后，选 A 只做微信投稿材料，选 B 只做小红书宣传套图，选 C 两项都做，选 D 就此结束。未选时不制作额外材料。已经明确说过的选项不用再确认。由本人决定是否上传。
 
 ## 安装和使用
+
+v2.3.0 · 约 18 MB。建议使用支持看图和生图的 Codex。本地导出已在 Windows 测试，需要 Python 3.10+、Pillow、NumPy 和中文字体。下载包不含模型、字体或 Python 环境。
 
 解压后把 yt-emoji-maker 整个目录放进 ~/.codex/skills/，确保 SKILL.md 在该目录第一层。重新打开会话，附上照片后输入以下请求。
 
@@ -55,6 +61,10 @@ python scripts/test_pack.py
 
 ## 画风与宣传
 
+![泡芙的微信专辑横幅](docs/images/album.png)
+
+![泡芙的小红书套图](docs/images/social.png)
+
 [24 种画风](references/styles.md) · [微信投稿教程](references/submission.md) · [小红书 3:4 套图](references/social.md)
 
 直接说「用泡芙的这三张照片做 16 张写实照片贴纸，微信专辑用无字版，另做一套可爱的小红书宣传图」。助手负责按角色编排场景、拟文案和核对画面。只需本包、Python 依赖、中文字体以及会话中的生图能力。已有成品可离线排版。示例 paofu.json 使用泡芙的 16 张表情和专属横幅、封面、图标，可直接离线导出。示例署名仅供教学，请勿将演示素材作为自己的作品投稿。
@@ -69,4 +79,8 @@ python scripts/test_pack.py
 
 如果觉得好用，欢迎给项目点个 Star。
 
-接单不用事先申请，也不用在主页挂我的名字。分发软件副本或实质性部分时，请保留版权声明和 MIT 许可全文。第三方内容按各自许可使用。
+---
+
+想学 AI，欢迎来社群一起做项目。想聊工具开发或企业培训，可以加微信 `TQwendao`（云途本人）。
+
+<p align="center"><a href="https://www.yuntuagi.cn/learning"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/study-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/study.png" width="24%" alt="免费AI学习"></picture></a> <a href="https://www.yuntuagi.cn/software/skills"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/download-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/download.png" width="24%" alt="开源项目下载"></picture></a> <a href="https://www.yuntuagi.cn/enterprise?tab=services"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/services-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/services.png" width="24%" alt="企业服务"></picture></a> <a href="https://www.yuntuagi.cn/community"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/join-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/join.png" width="24%" alt="加入云途"></picture></a></p>
