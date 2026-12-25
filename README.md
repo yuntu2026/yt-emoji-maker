@@ -71,6 +71,29 @@ python scripts/test_pack.py
 
 需要微信投稿示例时运行 python scripts/pack.py examples/paofu.json album-demo --submit。需要小红书套图时运行 python scripts/social.py examples/paofu.json demo social-demo。教学时展示无字原画、聊天成品、单独设计的横幅封面图标、投稿包内的打开我.html、单独的宣传图 ZIP。提交审核由作者自行完成。
 
+## 常见问题
+
+<details>
+<summary>想先看一张，再决定整套的画风，怎么说？</summary>
+
+上传照片后回复「先看一张定妆图」。要对比其他画法，回复「更多」，看完泡芙的示例再选编号。
+
+</details>
+
+<details>
+<summary>为什么本地导出时找不到中文字体？</summary>
+
+先确认本机有可用的中文字体，在导出命令后追加 --font "字体文件路径"，换一个输出目录重试，再打开深浅底对照图检查文字。
+
+</details>
+
+<details>
+<summary>只想在聊天里用，会自动上传照片或投稿吗？</summary>
+
+生成新图时参考照片会交给当前会话的图像服务。聊天包完成后选 D 即可结束，不会自动投稿。只跑内置离线示例无需发送照片。
+
+</details>
+
 ## 使用与分享
 
 这个项目采用 [MIT 协议](LICENSE.txt)，你可以免费使用、修改，也可以用它接单赚钱。
