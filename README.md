@@ -29,11 +29,11 @@
 
 </details>
 
-聊天包完成后，选 A 只做微信投稿材料，选 B 只做小红书宣传套图，选 C 两项都做，选 D 就此结束。未选时不制作额外材料。已经明确说过的选项不用再确认。由本人决定是否上传。
+聊天包完成后，选 A 只做微信投稿材料，选 B 只做小红书宣传套图，选 C 两项都做，选 D 就此结束。A 和 C 的投稿默认有字，也可回复「C，无字版」。未选时不制作额外材料。已经明确说过的选项不用再确认。由本人决定是否上传。
 
 ## 安装和使用
 
-v2.4.0 · 约 18 MB。建议使用支持看图和生图的 Codex。本地导出已在 Windows 测试，需要 Python 3.10+、Pillow、NumPy 和中文字体。下载包不含模型、字体或 Python 环境。
+v2.4.0 · 完整包约 34 MB。建议使用支持看图和生图的 Codex。本地导出已在 Windows 测试，需要 Python 3.10+、Pillow、NumPy 和中文字体。下载包不含模型、字体或 Python 环境。
 
 [新版用法与续做](references/workflow.md) · [逐图复核](references/anatomy-check.md) · [本地回归测试](scripts/test_regression.py)
 
