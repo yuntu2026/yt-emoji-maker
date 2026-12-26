@@ -6,9 +6,12 @@
 
 | 想做什么 | 从这里开始 |
 | --- | --- |
+| 直接用视频里的表情 | [泡芙 ZIP · 写实和手绘](https://github.com/yuntu2026/yt-emoji-maker/releases/download/v2.5.0/yt-emoji-maker-paofu.zip) · [灰灰 ZIP · 写实](https://github.com/yuntu2026/yt-emoji-maker/releases/download/v2.5.0/yt-emoji-maker-huihui.zip) |
 | 用自己的照片做 | [下载 yt-emoji-maker.zip](https://github.com/yuntu2026/yt-emoji-maker/releases/latest/download/yt-emoji-maker.zip) · [安装和使用](#安装和使用) |
 | 看泡芙的 24 种画风 | [选画风](#第一次使用) · [离线演示](#离线演示) |
 | 准备发布 | [微信投稿和小红书套图](#画风与宣传) · [版本与校验值](https://github.com/yuntu2026/yt-emoji-maker/releases/latest) |
+
+解压后，按画风打开「有字」或「无字」文件夹，挑喜欢的 PNG 添加到微信自定义表情即可。每种画风各有 16 个表情，无需安装 Skill。[成品包校验值](https://github.com/yuntu2026/yt-emoji-maker/releases/download/v2.5.0/yt-emoji-maker-examples-SHA256SUMS.txt)
 
 ![泡芙在呢 · 深浅底预览](docs/images/preview.png)
 
