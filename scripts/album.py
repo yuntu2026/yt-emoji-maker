@@ -102,8 +102,10 @@ def publish(c, out, assets):
     store(assets[1],root/'03封面.png',(240,240))
     store(assets[2],root/'04图标.png',(50,50),limit=100)
     fields = [
+        ("正式材料" if c.get('formal') else "草稿，暂勿提交")+" · "+a["variant"],
+        "文件规格已检查。视觉逐张待复核，见本地 project.json。版权和肖像待作者确认。平台未提交，未审核。",
         "选择静态表情，批量拖入 01表情图 中的 PNG，按预览核对顺序。不要上传 ZIP。",
-        "名称　"+c["title"],"介绍　"+c["intro"],"版权　"+c['copyright']+"（候选，请核对登记信息或设计师署名）",
+        "名称　"+c["title"],"介绍　"+c["intro"],"版权　"+c['copyright']+"（请核对实际权利人或设计师署名）",
         "分别上传 02横幅、03封面、04图标。","类型建议　"+a['type'],
         f"角色建议　{a['role']}（按下拉项匹配）　出现 {len(set(a['role_ids']))} 张",
         "风格　"+"、".join(a['styles']),f"主题　{a['theme']}　相关 {len(set(a['theme_ids']))} 张",
@@ -113,6 +115,7 @@ def publish(c, out, assets):
         "按真实创作方式处理 AI 标识。切换深浅模式，检查后先保存，再由作者决定是否提交。"]
     words = [f'{i:02}　{s}' for i,s in enumerate(c['meanings'],1)]
     (root/'填表清单.txt').write_text('\n'.join(fields+['','按实际图序填含义词']+words),encoding='utf-8-sig')
+    report = fields[:2]+report
     report += ['','仅检查静态规格及所填数据。角色和主题按标注计数，未识别图中内容。']+checks+[
         '人工复核动作差异、文明用语、版权、重名、横幅无字、封面图标无白边且不与其他专辑重复。']
     (root/'检查报告.txt').write_text('\n'.join(report),encoding='utf-8-sig')

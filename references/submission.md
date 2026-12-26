@@ -1,5 +1,7 @@
 # 微信静态专辑上传与教学
 
+默认 --submit 仅出草稿，缺署名标为待确认署名。署名是作品实际作者或权利方，不从上传账号猜测。用户确认后将真实署名写入 copyright，再加 --formal 生成正式材料。--variant 有字 或 --variant 无字 优先于计划，未指定时按计划或默认有字。清单和页面反映导出当时状态，逐图结论保存在本地 project.json。正式材料仍需作者核权和平台审核。
+
 依据用户提供的制作规范、审核标准和提交表单整理。页面会更新，投稿前复核[平台](https://sticker.weixin.qq.com/)和[审核标准](https://sticker.weixin.qq.com/pages/guide#/#/auditingStandards#auditingStandards_demand)。本流程止于本地准备，上传与审核结果由平台决定。
 
 ## 从原画到投稿包

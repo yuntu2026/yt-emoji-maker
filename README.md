@@ -33,7 +33,9 @@
 
 ## 安装和使用
 
-v2.3.0 · 约 18 MB。建议使用支持看图和生图的 Codex。本地导出已在 Windows 测试，需要 Python 3.10+、Pillow、NumPy 和中文字体。下载包不含模型、字体或 Python 环境。
+v2.4.0 · 约 18 MB。建议使用支持看图和生图的 Codex。本地导出已在 Windows 测试，需要 Python 3.10+、Pillow、NumPy 和中文字体。下载包不含模型、字体或 Python 环境。
+
+[新版用法与续做](references/workflow.md) · [逐图复核](references/anatomy-check.md) · [本地回归测试](scripts/test_regression.py)
 
 解压后把 yt-emoji-maker 整个目录放进 ~/.codex/skills/，确保 SKILL.md 在该目录第一层。重新打开会话，附上照片后输入以下请求。
 

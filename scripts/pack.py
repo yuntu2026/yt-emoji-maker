@@ -1,3 +1,4 @@
+import workflow
 """Local static sticker exporter. No network, no embedded credentials."""
 import argparse
 import json
@@ -69,6 +70,8 @@ def bytes_to_rgb(key):
 
 
 def font_path(custom):
+    if custom and not Path(custom).is_file():
+        raise ValueError(f"字体文件不存在 {custom}")
     for name in [custom, 'C:/Windows/Fonts/msyhbd.ttc',
                  '/System/Library/Fonts/PingFang.ttc',
                  '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc']:
@@ -93,16 +96,34 @@ def label(canvas, text, center, face, size, width, color, border=0):
         size -= 1
     else:
         raise ValueError("文字过长 "+text)
+    missing = bytes(font.getmask(chr(0x10ffff)))
+    for ch in text:
+        if not ch.isspace() and bytes(font.getmask(ch)) in (missing,b''):
+            raise ValueError(f"字体缺字 {ch}，请换用覆盖此字符的字体")
     x,y = center
+    if x-(r-l)/2-border<0 or x+(r-l)/2+border>canvas.width or y-(b-t)/2-border<0 or y+(b-t)/2+border>canvas.height:
+        raise ValueError("文字超出画布 "+text)
     draw.text((round(x-(r+l)/2),round(y-(b+t)/2)),text,font=font,fill=color,
               stroke_width=border,stroke_fill="white")
 
 
-def sticker(art, text, face):
+PRESETS = {"classic":(77,"#401c23",10), "realistic":(68,"#232b32",6),
+           "rounded":(74,"#623548",9), "pixel":(64,"#231c49",4)}
+
+
+def sticker(art, text, face, typography=None):
+    t = typography or {}
+    size,color,border = PRESETS[t.get("preset","classic")]
+    top = t.get("position","bottom")=="top"
+    if t.get("position","bottom") not in ("top","bottom"):
+        raise ValueError("position 仅支持 top 或 bottom")
     out = Image.new("RGBA",(480,480))
-    place(out,art,(10,8,460,379 if text else 464))
+    place(out,art,(10,100 if top and text else 8,460,372 if text else 464))
     if text:
-        label(out,text,(240,423),face,77,470,"#401c23",10)
+        size,border=t.get("size",size),t.get("border",border)
+        if not 16<=size<=86 or not 0<=border<=12 or size+2*border>100:
+            raise ValueError("字号或描边超出安全范围")
+        label(out,text,(240,50 if top else 430),face,size,460,t.get("color",color),border)
     return out
 
 
@@ -131,20 +152,60 @@ def poster(images, title, face):
     return pic.convert('RGB')
 
 
-def export(plan, out, font=None, submit=False, share=False):
+def export(plan, out, font=None, submit=False, share=False, formal=False, variant=None, previous=None, only=None):
+    with workflow.stage(out) as dest:
+        build(plan,dest,font,submit,share,formal,variant,previous,only)
+    print(f"已导出 {out.name}，规格检查完成，视觉和权利另核")
+
+
+def build(plan,out,font,submit,share,formal,variant,previous,only):
     cfg = json.loads(plan.read_text(encoding="utf-8-sig"))
+    if (variant or formal) and not submit:
+        raise ValueError("投稿参数需要 --submit")
+    if submit:
+        a = cfg.setdefault("album",{})
+        a["variant"] = variant or a.get("variant","有字")
+        if a["variant"]=="有字" and not any(x.strip() for x in cfg["labels"]):
+            raise ValueError("没有配字，请选择无字版")
+        author = (cfg.get("copyright") or "").strip()
+        if not author or any(x in author.lower() for x in ("示例","待定","待确认","占位","未知","todo","tbd","placeholder","未填写","测试","匿名")):
+            if formal:
+                raise ValueError("正式包需要真实署名")
+            cfg["copyright"]="待确认署名"
+        cfg["formal"]=formal
+    if only is not None and not previous:
+        raise ValueError("--only 需要 --previous")
+    if previous:
+        prior = workflow.load(previous)
+        if prior['project']!=cfg.get('project',cfg['title']) or prior['version']==cfg.get('version',1):
+            raise ValueError("续做需同项目、新版本号")
+        if only is not None and not 1<=only<=len(cfg['labels']):
+            raise ValueError("续做编号越界")
     labels = cfg['labels']
     if "meanings" in cfg and len(cfg["meanings"]) != len(labels):
         raise ValueError("含义词数量与配字不符")
-    if not labels or not all(isinstance(s,str) and len(s)<=10 and s.isprintable() for s in labels):
-        raise ValueError("每条配字最多十字，可留空")
+    for i,value in enumerate(labels,1):
+        if not isinstance(value,str) or len(value)>10 or not value.isprintable():
+            raise ValueError(f"第 {i:02} 张配字最多十字，可留空")
+    if not labels:
+        raise ValueError("缺少 labels")
     face = font_path(font)
+    typography = cfg.get("typography",{})
+    artface = font_path(plan.parent/typography["font"]) if typography.get("font") else face
+    if not typography.get("font") and not font:
+        for path in typography.get("fallback",[]):
+            if (plan.parent/path).is_file():
+                artface=str(plan.parent/path)
+                break
     arts = []
     for src in cfg["sheets"]:
         cols, rows = src.get('grid',[1,1])
         if not (1<=cols<=8 and 1<=rows<=8):
             raise ValueError("网格应在 1 至 8 之间")
-        arts.extend(cut(read(plan.parent/src["file"]), cols, rows, src.get('key')))
+        try:
+            arts.extend(cut(read(plan.parent/src["file"]), cols, rows, src.get('key')))
+        except ValueError as err:
+            raise ValueError(f"{src['file']} {err}") from err
     if len(arts)!=len(labels):
         raise ValueError(f"图片 {len(arts)} 张，配字 {len(labels)} 条，请核对")
     for k,path in cfg.get("replace",{}).items():
@@ -164,7 +225,10 @@ def export(plan, out, font=None, submit=False, share=False):
     images = []
     for n,(art,txt) in enumerate(zip(arts,labels),1):
         name = f"{n:02}.png"
-        pic = sticker(art,txt,face)
+        try:
+            pic = sticker(art,txt,artface,typography)
+        except ValueError as err:
+            raise ValueError(f"第 {n:02} 张 {err}") from err
         images.append(pic)
         save(pic,out/"聊天"/name,240,500)
         save(sticker(art,"",face),out/"无字"/name)
@@ -176,6 +240,10 @@ def export(plan, out, font=None, submit=False, share=False):
         for offset in (0,480):
             place(proof,pic,(offset+i%4*120,i//4*120,120,120))
     save(proof,out/"深浅底对照.png")
+    plain = Image.new("RGBA",(480,proof.height),"#ededed")
+    for i,art in enumerate(arts):
+        place(plain,sticker(art,"",face),(i%4*120,i//4*120,120,120))
+    save(plain,out/"无字复核.png")
     if share:
         step = 8 if len(images)==16 else 12
         for start in range(0,len(images),step):
@@ -186,10 +254,34 @@ def export(plan, out, font=None, submit=False, share=False):
         if share:
             album.promo(cfg,out,assets[0],face,label,place)
     with zipfile.ZipFile(archive,"x",zipfile.ZIP_DEFLATED) as z:
-        for p in sorted(out.rglob("*")):
-            if p.is_file():
-                z.write(p,p.relative_to(out))
-    print(f"{len(images)} 张，已导出 {archive}")
+        for folder in ("聊天","无字","缩略预览"):
+            for i in range(1,len(images)+1):
+                path = f"{folder}/{i:02}.png"
+                z.write(out/path,path)
+        for path in ("合集.png","深浅底对照.png"):
+            z.write(out/path,path)
+    data=workflow.record(out,plan,cfg,submit=submit,share=share,formal=formal,
+                         font=str(face),previous=str(previous or ""),only=only)
+    if previous:
+        if only is not None:
+            if len(prior["plan"]["labels"])!=len(labels):
+                raise ValueError("单图修订不能改数量")
+            for i in range(1,len(images)+1):
+                if i==only:
+                    continue
+                for field in ("labels","meanings"):
+                    if cfg.get(field,labels)[i-1]!=prior["plan"].get(field,prior["plan"]["labels"])[i-1]:
+                        raise ValueError(f"第 {i} 张 {field} 被修改")
+                for folder in ("聊天","无字","缩略预览"):
+                    k=f"{folder}/{i:02}.png"
+                    if data["files"][k]!=prior["files"][k]:
+                        raise ValueError(f"非目标文件变化 {k}")
+        for k,row in data["review"].items():
+            old=prior["review"].get(k)
+            if old and row["sha256"]==old["sha256"]:
+                data["review"][k]=old
+        data['redraw']=[k for k,v in data['review'].items() if v['status']=='需重绘']
+        workflow.dump(out/"project.json",data)
 
 
 if __name__=="__main__":
@@ -199,4 +291,8 @@ if __name__=="__main__":
     cli.add_argument('--font')
     cli.add_argument('--submit',action='store_true')
     cli.add_argument('--share',action='store_true')
+    cli.add_argument('--formal',action='store_true')
+    cli.add_argument('--variant',choices=['有字','无字'])
+    cli.add_argument('--previous',type=Path)
+    cli.add_argument('--only',type=int)
     export(**vars(cli.parse_args()))
