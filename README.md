@@ -4,6 +4,8 @@
 
 给 Codex 一张人物、宠物或原创角色的照片，选一种画风，就能做出 **16 张微信静态表情，有字、无字各一套**。
 
+## [📖 查看文字版教程 ↗](https://www.yuntuagi.cn/learning/tools/yt-emoji-maker)
+
 | 想做什么 | 从这里开始 |
 | --- | --- |
 | 直接用视频里的表情 | [泡芙 ZIP · 写实和手绘](https://github.com/yuntu2026/yt-emoji-maker/releases/download/v2.5.0/yt-emoji-maker-paofu.zip) · [灰灰 ZIP · 写实](https://github.com/yuntu2026/yt-emoji-maker/releases/download/v2.5.0/yt-emoji-maker-huihui.zip) |
